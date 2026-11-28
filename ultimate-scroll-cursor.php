@@ -21,7 +21,6 @@ declare(strict_types=1);
 use UltimateScrollCursor\Core\Activator;
 use UltimateScrollCursor\Core\Autoloader;
 use UltimateScrollCursor\Core\Plugin;
-use UltimateScrollCursor\Settings\Options;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -29,7 +28,7 @@ define( 'USC_VERSION', '1.0.0' );
 define( 'USC_PLUGIN_FILE', __FILE__ );
 define( 'USC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'USC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'USC_OPTION_KEY', Options::OPTION_KEY );
+define( 'USC_OPTION_KEY', 'usc_settings' );
 define( 'USC_MIN_PHP', '8.1' );
 
 if ( version_compare( PHP_VERSION, USC_MIN_PHP, '<' ) ) {
