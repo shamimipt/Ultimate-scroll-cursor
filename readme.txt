@@ -4,7 +4,7 @@ Tags: scroll to top, smooth scroll, lenis, cursor, custom cursor, preloader
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 8.1
-Stable tag: 1.2.0
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,21 +40,14 @@ No. It is automatically disabled for touch / coarse pointer devices.
 
 == Changelog ==
 
-= 1.2.0 =
-* Modernized codebase to PHP 8.1+ with `UltimateScrollCursor\` namespaces, backed enums, strict typing, and PSR-4 autoloading (Composer + built-in fallback).
-* Skipped loading front-end CSS/JS when all features are disabled.
-* Fixed zero-value settings (`stt_threshold`, `pre_fade`), cursor hover scaling, magnetic pull behavior, curtain preloader transparency, and classic theme preloader fallback.
-
-= 1.1.0 =
-* Added Page Preloader module with 8 visual styles and WordPress Media Library logo picker.
-
 = 1.0.0 =
-* Initial release.
+* Initial release featuring Scroll-to-Top, Lenis Smooth Scrolling, Ultimate Cursor, and Page Preloader (8 styles).
+* Built for PHP 8.1+ with `UltimateScrollCursor\` PSR-4 namespaces, backed enums, strict typing, and Composer/built-in autoloading.
 
 == Upgrade Notice ==
 
-= 1.2.0 =
-Requires PHP 8.1+. Introduces PSR-4 namespaced architecture and front-end bug fixes.
+= 1.0.0 =
+Initial release. Requires PHP 8.1+.
 
 == Credits ==
 

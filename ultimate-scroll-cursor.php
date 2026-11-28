@@ -3,7 +3,7 @@
  * Plugin Name:       Ultimate Scroll & Cursor
  * Plugin URI:        https://example.com/ultimate-scroll-cursor
  * Description:       Adds a customizable scroll-to-top button (with SVG icon), smooth scrolling powered by Lenis, an ultimate custom cursor, and a page preloader — all configurable from a single admin settings page.
- * Version:           1.2.0
+ * Version:           1.0.0
  * Requires at least: 5.8
  * Requires PHP:      8.1
  * Author:            Your Name
@@ -25,7 +25,7 @@ use UltimateScrollCursor\Settings\Options;
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'USC_VERSION', '1.2.0' );
+define( 'USC_VERSION', '1.0.0' );
 define( 'USC_PLUGIN_FILE', __FILE__ );
 define( 'USC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'USC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

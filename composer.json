@@ -1,5 +1,6 @@
 {
 	"name": "ultimate-scroll-cursor/ultimate-scroll-cursor",
+	"version": "1.0.0",
 	"description": "Customizable scroll-to-top button, Lenis smooth scrolling, custom cursor, and page preloader for WordPress.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
