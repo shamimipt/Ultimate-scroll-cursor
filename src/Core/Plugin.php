@@ -30,12 +30,6 @@ final class Plugin {
 		}
 		$this->booted = true;
 
-		load_plugin_textdomain(
-			'ultimate-scroll-cursor',
-			false,
-			dirname( plugin_basename( $this->pluginFile ) ) . '/languages'
-		);
-
 		$options = new Options();
 
 		( new Frontend( $options, $this->pluginUrl, $this->version ) )->register();

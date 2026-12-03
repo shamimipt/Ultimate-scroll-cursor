@@ -13,7 +13,7 @@ Front-end CSS and JavaScript are skipped automatically when all four modules are
 
 ## Requirements
 
-* **WordPress:** 5.8 or higher
+* **WordPress:** 6.3 or higher
 * **PHP:** 8.1 or higher
 * **License:** GPL-2.0-or-later
 

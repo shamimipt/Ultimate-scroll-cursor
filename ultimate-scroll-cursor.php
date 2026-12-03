@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name:       Ultimate Scroll & Cursor
- * Plugin URI:        https://example.com/ultimate-scroll-cursor
+ * Plugin URI:        https://github.com/shamimipt/Ultimate-scroll-cursor
  * Description:       Adds a customizable scroll-to-top button (with SVG icon), smooth scrolling powered by Lenis, an ultimate custom cursor, and a page preloader — all configurable from a single admin settings page.
  * Version:           1.0.0
- * Requires at least: 5.8
+ * Requires at least: 6.3
  * Requires PHP:      8.1
- * Author:            Your Name
- * Author URI:        https://example.com
+ * Author:            Khondokar Shamim Ahmed
+ * Author URI:        https://profiles.wordpress.org/shamimipt/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       ultimate-scroll-cursor
@@ -48,36 +48,25 @@ if ( version_compare( PHP_VERSION, USC_MIN_PHP, '<' ) ) {
 	return;
 }
 
-$uscComposerAutoload = USC_PLUGIN_DIR . 'vendor/autoload.php';
-if ( is_file( $uscComposerAutoload ) ) {
-	require_once $uscComposerAutoload;
-} else {
-	require_once USC_PLUGIN_DIR . 'src/Core/Autoloader.php';
-	Autoloader::register( USC_PLUGIN_DIR . 'src' );
-}
-
-/**
- * Returns the shared plugin instance.
- */
-function usc(): Plugin {
-	static $plugin = null;
-
-	if ( null === $plugin ) {
-		$plugin = new Plugin(
-			USC_PLUGIN_FILE,
-			USC_PLUGIN_DIR,
-			USC_PLUGIN_URL,
-			USC_VERSION
-		);
+( static function (): void {
+	$composerAutoload = USC_PLUGIN_DIR . 'vendor/autoload.php';
+	if ( is_file( $composerAutoload ) ) {
+		require_once $composerAutoload;
+	} else {
+		require_once USC_PLUGIN_DIR . 'src/Core/Autoloader.php';
+		Autoloader::register( USC_PLUGIN_DIR . 'src' );
 	}
-
-	return $plugin;
-}
+} )();
 
 add_action(
 	'plugins_loaded',
 	static function (): void {
-		usc()->boot();
+		( new Plugin(
+			USC_PLUGIN_FILE,
+			USC_PLUGIN_DIR,
+			USC_PLUGIN_URL,
+			USC_VERSION
+		) )->boot();
 	}
 );
 

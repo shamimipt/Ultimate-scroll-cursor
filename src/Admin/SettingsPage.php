@@ -86,11 +86,11 @@ final class SettingsPage {
 	}
 
 	private function fieldName( string $key ): string {
-		return esc_attr( Options::OPTION_KEY . '[' . $key . ']' );
+		return Options::OPTION_KEY . '[' . $key . ']';
 	}
 
 	private function fieldId( string $key ): string {
-		return esc_attr( 'usc-' . str_replace( '_', '-', $key ) );
+		return 'usc-' . str_replace( '_', '-', $key );
 	}
 
 	public function renderPage(): void {
@@ -145,8 +145,8 @@ final class SettingsPage {
 							</div>
 
 							<div class="usc-card usc-card--toggle">
-								<label class="usc-switch" for="<?php echo $this->fieldId( 'stt_enabled' ); ?>">
-									<input id="<?php echo $this->fieldId( 'stt_enabled' ); ?>" type="checkbox" name="<?php echo $this->fieldName( 'stt_enabled' ); ?>" value="1" <?php checked( $o['stt_enabled'], 1 ); ?>>
+								<label class="usc-switch" for="<?php echo esc_attr( $this->fieldId( 'stt_enabled' ) ); ?>">
+									<input id="<?php echo esc_attr( $this->fieldId( 'stt_enabled' ) ); ?>" type="checkbox" name="<?php echo esc_attr( $this->fieldName( 'stt_enabled' ) ); ?>" value="1" <?php checked( $o['stt_enabled'], 1 ); ?>>
 									<span class="usc-switch__track"></span>
 								</label>
 								<div>
@@ -157,46 +157,46 @@ final class SettingsPage {
 
 							<div class="usc-grid">
 								<div class="usc-field">
-									<label for="<?php echo $this->fieldId( 'stt_threshold' ); ?>"><?php esc_html_e( 'Show after (px)', 'ultimate-scroll-cursor' ); ?></label>
-									<input id="<?php echo $this->fieldId( 'stt_threshold' ); ?>" type="number" min="0" name="<?php echo $this->fieldName( 'stt_threshold' ); ?>" value="<?php echo esc_attr( (string) $o['stt_threshold'] ); ?>">
+									<label for="<?php echo esc_attr( $this->fieldId( 'stt_threshold' ) ); ?>"><?php esc_html_e( 'Show after (px)', 'ultimate-scroll-cursor' ); ?></label>
+									<input id="<?php echo esc_attr( $this->fieldId( 'stt_threshold' ) ); ?>" type="number" min="0" name="<?php echo esc_attr( $this->fieldName( 'stt_threshold' ) ); ?>" value="<?php echo esc_attr( (string) $o['stt_threshold'] ); ?>">
 								</div>
 								<div class="usc-field">
-									<label for="<?php echo $this->fieldId( 'stt_duration' ); ?>"><?php esc_html_e( 'Scroll duration (ms)', 'ultimate-scroll-cursor' ); ?></label>
-									<input id="<?php echo $this->fieldId( 'stt_duration' ); ?>" type="number" min="100" max="5000" name="<?php echo $this->fieldName( 'stt_duration' ); ?>" value="<?php echo esc_attr( (string) $o['stt_duration'] ); ?>">
+									<label for="<?php echo esc_attr( $this->fieldId( 'stt_duration' ) ); ?>"><?php esc_html_e( 'Scroll duration (ms)', 'ultimate-scroll-cursor' ); ?></label>
+									<input id="<?php echo esc_attr( $this->fieldId( 'stt_duration' ) ); ?>" type="number" min="100" max="5000" name="<?php echo esc_attr( $this->fieldName( 'stt_duration' ) ); ?>" value="<?php echo esc_attr( (string) $o['stt_duration'] ); ?>">
 								</div>
 								<div class="usc-field">
-									<label for="<?php echo $this->fieldId( 'stt_position' ); ?>"><?php esc_html_e( 'Position', 'ultimate-scroll-cursor' ); ?></label>
-									<select id="<?php echo $this->fieldId( 'stt_position' ); ?>" name="<?php echo $this->fieldName( 'stt_position' ); ?>">
+									<label for="<?php echo esc_attr( $this->fieldId( 'stt_position' ) ); ?>"><?php esc_html_e( 'Position', 'ultimate-scroll-cursor' ); ?></label>
+									<select id="<?php echo esc_attr( $this->fieldId( 'stt_position' ) ); ?>" name="<?php echo esc_attr( $this->fieldName( 'stt_position' ) ); ?>">
 										<?php foreach ( ScrollPosition::cases() as $position ) : ?>
 											<option value="<?php echo esc_attr( $position->value ); ?>" <?php selected( $o['stt_position'], $position->value ); ?>><?php echo esc_html( $position->label() ); ?></option>
 										<?php endforeach; ?>
 									</select>
 								</div>
 								<div class="usc-field">
-									<label for="<?php echo $this->fieldId( 'stt_shape' ); ?>"><?php esc_html_e( 'Shape', 'ultimate-scroll-cursor' ); ?></label>
-									<select id="<?php echo $this->fieldId( 'stt_shape' ); ?>" name="<?php echo $this->fieldName( 'stt_shape' ); ?>">
+									<label for="<?php echo esc_attr( $this->fieldId( 'stt_shape' ) ); ?>"><?php esc_html_e( 'Shape', 'ultimate-scroll-cursor' ); ?></label>
+									<select id="<?php echo esc_attr( $this->fieldId( 'stt_shape' ) ); ?>" name="<?php echo esc_attr( $this->fieldName( 'stt_shape' ) ); ?>">
 										<?php foreach ( ScrollShape::cases() as $shape ) : ?>
 											<option value="<?php echo esc_attr( $shape->value ); ?>" <?php selected( $o['stt_shape'], $shape->value ); ?>><?php echo esc_html( $shape->label() ); ?></option>
 										<?php endforeach; ?>
 									</select>
 								</div>
 								<div class="usc-field">
-									<label for="<?php echo $this->fieldId( 'stt_size' ); ?>"><?php esc_html_e( 'Size (px)', 'ultimate-scroll-cursor' ); ?></label>
-									<input id="<?php echo $this->fieldId( 'stt_size' ); ?>" type="number" min="20" max="200" name="<?php echo $this->fieldName( 'stt_size' ); ?>" value="<?php echo esc_attr( (string) $o['stt_size'] ); ?>">
+									<label for="<?php echo esc_attr( $this->fieldId( 'stt_size' ) ); ?>"><?php esc_html_e( 'Size (px)', 'ultimate-scroll-cursor' ); ?></label>
+									<input id="<?php echo esc_attr( $this->fieldId( 'stt_size' ) ); ?>" type="number" min="20" max="200" name="<?php echo esc_attr( $this->fieldName( 'stt_size' ) ); ?>" value="<?php echo esc_attr( (string) $o['stt_size'] ); ?>">
 								</div>
 								<div class="usc-field">
-									<label for="<?php echo $this->fieldId( 'stt_bg_color' ); ?>"><?php esc_html_e( 'Background color', 'ultimate-scroll-cursor' ); ?></label>
-									<input id="<?php echo $this->fieldId( 'stt_bg_color' ); ?>" type="text" class="usc-color" name="<?php echo $this->fieldName( 'stt_bg_color' ); ?>" value="<?php echo esc_attr( (string) $o['stt_bg_color'] ); ?>">
+									<label for="<?php echo esc_attr( $this->fieldId( 'stt_bg_color' ) ); ?>"><?php esc_html_e( 'Background color', 'ultimate-scroll-cursor' ); ?></label>
+									<input id="<?php echo esc_attr( $this->fieldId( 'stt_bg_color' ) ); ?>" type="text" class="usc-color" name="<?php echo esc_attr( $this->fieldName( 'stt_bg_color' ) ); ?>" value="<?php echo esc_attr( (string) $o['stt_bg_color'] ); ?>">
 								</div>
 								<div class="usc-field">
-									<label for="<?php echo $this->fieldId( 'stt_icon_color' ); ?>"><?php esc_html_e( 'Icon color', 'ultimate-scroll-cursor' ); ?></label>
-									<input id="<?php echo $this->fieldId( 'stt_icon_color' ); ?>" type="text" class="usc-color" name="<?php echo $this->fieldName( 'stt_icon_color' ); ?>" value="<?php echo esc_attr( (string) $o['stt_icon_color'] ); ?>">
+									<label for="<?php echo esc_attr( $this->fieldId( 'stt_icon_color' ) ); ?>"><?php esc_html_e( 'Icon color', 'ultimate-scroll-cursor' ); ?></label>
+									<input id="<?php echo esc_attr( $this->fieldId( 'stt_icon_color' ) ); ?>" type="text" class="usc-color" name="<?php echo esc_attr( $this->fieldName( 'stt_icon_color' ) ); ?>" value="<?php echo esc_attr( (string) $o['stt_icon_color'] ); ?>">
 								</div>
 							</div>
 
 							<div class="usc-field usc-field--full">
-								<label for="<?php echo $this->fieldId( 'stt_svg' ); ?>"><?php esc_html_e( 'Custom SVG icon', 'ultimate-scroll-cursor' ); ?></label>
-								<textarea id="<?php echo $this->fieldId( 'stt_svg' ); ?>" rows="5" class="code" name="<?php echo $this->fieldName( 'stt_svg' ); ?>"><?php echo esc_textarea( (string) $o['stt_svg'] ); ?></textarea>
+								<label for="<?php echo esc_attr( $this->fieldId( 'stt_svg' ) ); ?>"><?php esc_html_e( 'Custom SVG icon', 'ultimate-scroll-cursor' ); ?></label>
+								<textarea id="<?php echo esc_attr( $this->fieldId( 'stt_svg' ) ); ?>" rows="5" class="code" name="<?php echo esc_attr( $this->fieldName( 'stt_svg' ) ); ?>"><?php echo esc_textarea( (string) $o['stt_svg'] ); ?></textarea>
 								<p class="usc-help"><?php esc_html_e( 'Paste any SVG markup. Use currentColor for fill/stroke to inherit the icon color. Scripts and event handlers are stripped automatically.', 'ultimate-scroll-cursor' ); ?></p>
 							</div>
 						</section>
@@ -209,8 +209,8 @@ final class SettingsPage {
 							</div>
 
 							<div class="usc-card usc-card--toggle">
-								<label class="usc-switch" for="<?php echo $this->fieldId( 'smooth_enabled' ); ?>">
-									<input id="<?php echo $this->fieldId( 'smooth_enabled' ); ?>" type="checkbox" name="<?php echo $this->fieldName( 'smooth_enabled' ); ?>" value="1" <?php checked( $o['smooth_enabled'], 1 ); ?>>
+								<label class="usc-switch" for="<?php echo esc_attr( $this->fieldId( 'smooth_enabled' ) ); ?>">
+									<input id="<?php echo esc_attr( $this->fieldId( 'smooth_enabled' ) ); ?>" type="checkbox" name="<?php echo esc_attr( $this->fieldName( 'smooth_enabled' ) ); ?>" value="1" <?php checked( $o['smooth_enabled'], 1 ); ?>>
 									<span class="usc-switch__track"></span>
 								</label>
 								<div>
@@ -221,12 +221,12 @@ final class SettingsPage {
 
 							<div class="usc-grid">
 								<div class="usc-field">
-									<label for="<?php echo $this->fieldId( 'smooth_duration' ); ?>"><?php esc_html_e( 'Duration (seconds)', 'ultimate-scroll-cursor' ); ?></label>
-									<input id="<?php echo $this->fieldId( 'smooth_duration' ); ?>" type="number" step="0.1" min="0.2" max="5" name="<?php echo $this->fieldName( 'smooth_duration' ); ?>" value="<?php echo esc_attr( (string) $o['smooth_duration'] ); ?>">
+									<label for="<?php echo esc_attr( $this->fieldId( 'smooth_duration' ) ); ?>"><?php esc_html_e( 'Duration (seconds)', 'ultimate-scroll-cursor' ); ?></label>
+									<input id="<?php echo esc_attr( $this->fieldId( 'smooth_duration' ) ); ?>" type="number" step="0.1" min="0.2" max="5" name="<?php echo esc_attr( $this->fieldName( 'smooth_duration' ) ); ?>" value="<?php echo esc_attr( (string) $o['smooth_duration'] ); ?>">
 								</div>
 								<div class="usc-field">
-									<label for="<?php echo $this->fieldId( 'smooth_easing' ); ?>"><?php esc_html_e( 'Easing', 'ultimate-scroll-cursor' ); ?></label>
-									<select id="<?php echo $this->fieldId( 'smooth_easing' ); ?>" name="<?php echo $this->fieldName( 'smooth_easing' ); ?>">
+									<label for="<?php echo esc_attr( $this->fieldId( 'smooth_easing' ) ); ?>"><?php esc_html_e( 'Easing', 'ultimate-scroll-cursor' ); ?></label>
+									<select id="<?php echo esc_attr( $this->fieldId( 'smooth_easing' ) ); ?>" name="<?php echo esc_attr( $this->fieldName( 'smooth_easing' ) ); ?>">
 										<?php foreach ( ScrollEasing::cases() as $easing ) : ?>
 											<option value="<?php echo esc_attr( $easing->value ); ?>" <?php selected( $o['smooth_easing'], $easing->value ); ?>><?php echo esc_html( $easing->label() ); ?></option>
 										<?php endforeach; ?>
@@ -243,8 +243,8 @@ final class SettingsPage {
 							</div>
 
 							<div class="usc-card usc-card--toggle">
-								<label class="usc-switch" for="<?php echo $this->fieldId( 'cursor_enabled' ); ?>">
-									<input id="<?php echo $this->fieldId( 'cursor_enabled' ); ?>" type="checkbox" name="<?php echo $this->fieldName( 'cursor_enabled' ); ?>" value="1" <?php checked( $o['cursor_enabled'], 1 ); ?>>
+								<label class="usc-switch" for="<?php echo esc_attr( $this->fieldId( 'cursor_enabled' ) ); ?>">
+									<input id="<?php echo esc_attr( $this->fieldId( 'cursor_enabled' ) ); ?>" type="checkbox" name="<?php echo esc_attr( $this->fieldName( 'cursor_enabled' ) ); ?>" value="1" <?php checked( $o['cursor_enabled'], 1 ); ?>>
 									<span class="usc-switch__track"></span>
 								</label>
 								<div>
@@ -256,7 +256,7 @@ final class SettingsPage {
 							<div class="usc-radio-cards" role="radiogroup" aria-label="<?php esc_attr_e( 'Cursor style', 'ultimate-scroll-cursor' ); ?>">
 								<?php foreach ( CursorStyle::cases() as $cursorStyle ) : ?>
 									<label class="usc-radio-card<?php echo $o['cursor_style'] === $cursorStyle->value ? ' is-active' : ''; ?>">
-										<input type="radio" name="<?php echo $this->fieldName( 'cursor_style' ); ?>" value="<?php echo esc_attr( $cursorStyle->value ); ?>" <?php checked( $o['cursor_style'], $cursorStyle->value ); ?>>
+										<input type="radio" name="<?php echo esc_attr( $this->fieldName( 'cursor_style' ) ); ?>" value="<?php echo esc_attr( $cursorStyle->value ); ?>" <?php checked( $o['cursor_style'], $cursorStyle->value ); ?>>
 										<span class="usc-radio-card__preview usc-cursor-preview-<?php echo esc_attr( $cursorStyle->value ); ?>"></span>
 										<span class="usc-radio-card__label"><?php echo esc_html( $cursorStyle->label() ); ?></span>
 									</label>
@@ -265,16 +265,16 @@ final class SettingsPage {
 
 							<div class="usc-grid">
 								<div class="usc-field">
-									<label for="<?php echo $this->fieldId( 'cursor_color' ); ?>"><?php esc_html_e( 'Color', 'ultimate-scroll-cursor' ); ?></label>
-									<input id="<?php echo $this->fieldId( 'cursor_color' ); ?>" type="text" class="usc-color" name="<?php echo $this->fieldName( 'cursor_color' ); ?>" value="<?php echo esc_attr( (string) $o['cursor_color'] ); ?>">
+									<label for="<?php echo esc_attr( $this->fieldId( 'cursor_color' ) ); ?>"><?php esc_html_e( 'Color', 'ultimate-scroll-cursor' ); ?></label>
+									<input id="<?php echo esc_attr( $this->fieldId( 'cursor_color' ) ); ?>" type="text" class="usc-color" name="<?php echo esc_attr( $this->fieldName( 'cursor_color' ) ); ?>" value="<?php echo esc_attr( (string) $o['cursor_color'] ); ?>">
 								</div>
 								<div class="usc-field">
-									<label for="<?php echo $this->fieldId( 'cursor_size' ); ?>"><?php esc_html_e( 'Dot size (px)', 'ultimate-scroll-cursor' ); ?></label>
-									<input id="<?php echo $this->fieldId( 'cursor_size' ); ?>" type="number" min="4" max="60" name="<?php echo $this->fieldName( 'cursor_size' ); ?>" value="<?php echo esc_attr( (string) $o['cursor_size'] ); ?>">
+									<label for="<?php echo esc_attr( $this->fieldId( 'cursor_size' ) ); ?>"><?php esc_html_e( 'Dot size (px)', 'ultimate-scroll-cursor' ); ?></label>
+									<input id="<?php echo esc_attr( $this->fieldId( 'cursor_size' ) ); ?>" type="number" min="4" max="60" name="<?php echo esc_attr( $this->fieldName( 'cursor_size' ) ); ?>" value="<?php echo esc_attr( (string) $o['cursor_size'] ); ?>">
 								</div>
 								<div class="usc-field usc-field--full">
-									<label class="usc-inline-check" for="<?php echo $this->fieldId( 'cursor_mix' ); ?>">
-										<input id="<?php echo $this->fieldId( 'cursor_mix' ); ?>" type="checkbox" name="<?php echo $this->fieldName( 'cursor_mix' ); ?>" value="1" <?php checked( $o['cursor_mix'], 1 ); ?>>
+									<label class="usc-inline-check" for="<?php echo esc_attr( $this->fieldId( 'cursor_mix' ) ); ?>">
+										<input id="<?php echo esc_attr( $this->fieldId( 'cursor_mix' ) ); ?>" type="checkbox" name="<?php echo esc_attr( $this->fieldName( 'cursor_mix' ) ); ?>" value="1" <?php checked( $o['cursor_mix'], 1 ); ?>>
 										<?php esc_html_e( 'Use difference blend mode (recommended for dark/light pages)', 'ultimate-scroll-cursor' ); ?>
 									</label>
 								</div>
@@ -289,8 +289,8 @@ final class SettingsPage {
 							</div>
 
 							<div class="usc-card usc-card--toggle">
-								<label class="usc-switch" for="<?php echo $this->fieldId( 'pre_enabled' ); ?>">
-									<input id="<?php echo $this->fieldId( 'pre_enabled' ); ?>" type="checkbox" name="<?php echo $this->fieldName( 'pre_enabled' ); ?>" value="1" <?php checked( $o['pre_enabled'], 1 ); ?>>
+								<label class="usc-switch" for="<?php echo esc_attr( $this->fieldId( 'pre_enabled' ) ); ?>">
+									<input id="<?php echo esc_attr( $this->fieldId( 'pre_enabled' ) ); ?>" type="checkbox" name="<?php echo esc_attr( $this->fieldName( 'pre_enabled' ) ); ?>" value="1" <?php checked( $o['pre_enabled'], 1 ); ?>>
 									<span class="usc-switch__track"></span>
 								</label>
 								<div>
@@ -302,7 +302,7 @@ final class SettingsPage {
 							<div class="usc-radio-cards" role="radiogroup" aria-label="<?php esc_attr_e( 'Preloader style', 'ultimate-scroll-cursor' ); ?>">
 								<?php foreach ( PreloaderStyle::cases() as $preStyle ) : ?>
 									<label class="usc-radio-card<?php echo $o['pre_style'] === $preStyle->value ? ' is-active' : ''; ?>">
-										<input type="radio" name="<?php echo $this->fieldName( 'pre_style' ); ?>" value="<?php echo esc_attr( $preStyle->value ); ?>" <?php checked( $o['pre_style'], $preStyle->value ); ?>>
+										<input type="radio" name="<?php echo esc_attr( $this->fieldName( 'pre_style' ) ); ?>" value="<?php echo esc_attr( $preStyle->value ); ?>" <?php checked( $o['pre_style'], $preStyle->value ); ?>>
 										<span class="usc-radio-card__preview usc-pre-preview" data-pre="<?php echo esc_attr( $preStyle->value ); ?>">
 											<?php echo $preStyle->adminPreviewMarkup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										</span>
@@ -313,29 +313,29 @@ final class SettingsPage {
 
 							<div class="usc-grid">
 								<div class="usc-field">
-									<label for="<?php echo $this->fieldId( 'pre_bg_color' ); ?>"><?php esc_html_e( 'Background color', 'ultimate-scroll-cursor' ); ?></label>
-									<input id="<?php echo $this->fieldId( 'pre_bg_color' ); ?>" type="text" class="usc-color" name="<?php echo $this->fieldName( 'pre_bg_color' ); ?>" value="<?php echo esc_attr( (string) $o['pre_bg_color'] ); ?>">
+									<label for="<?php echo esc_attr( $this->fieldId( 'pre_bg_color' ) ); ?>"><?php esc_html_e( 'Background color', 'ultimate-scroll-cursor' ); ?></label>
+									<input id="<?php echo esc_attr( $this->fieldId( 'pre_bg_color' ) ); ?>" type="text" class="usc-color" name="<?php echo esc_attr( $this->fieldName( 'pre_bg_color' ) ); ?>" value="<?php echo esc_attr( (string) $o['pre_bg_color'] ); ?>">
 								</div>
 								<div class="usc-field">
-									<label for="<?php echo $this->fieldId( 'pre_color' ); ?>"><?php esc_html_e( 'Accent / spinner color', 'ultimate-scroll-cursor' ); ?></label>
-									<input id="<?php echo $this->fieldId( 'pre_color' ); ?>" type="text" class="usc-color" name="<?php echo $this->fieldName( 'pre_color' ); ?>" value="<?php echo esc_attr( (string) $o['pre_color'] ); ?>">
+									<label for="<?php echo esc_attr( $this->fieldId( 'pre_color' ) ); ?>"><?php esc_html_e( 'Accent / spinner color', 'ultimate-scroll-cursor' ); ?></label>
+									<input id="<?php echo esc_attr( $this->fieldId( 'pre_color' ) ); ?>" type="text" class="usc-color" name="<?php echo esc_attr( $this->fieldName( 'pre_color' ) ); ?>" value="<?php echo esc_attr( (string) $o['pre_color'] ); ?>">
 								</div>
 								<div class="usc-field">
-									<label for="<?php echo $this->fieldId( 'pre_min_time' ); ?>"><?php esc_html_e( 'Minimum display (ms)', 'ultimate-scroll-cursor' ); ?></label>
-									<input id="<?php echo $this->fieldId( 'pre_min_time' ); ?>" type="number" min="0" max="10000" name="<?php echo $this->fieldName( 'pre_min_time' ); ?>" value="<?php echo esc_attr( (string) $o['pre_min_time'] ); ?>">
+									<label for="<?php echo esc_attr( $this->fieldId( 'pre_min_time' ) ); ?>"><?php esc_html_e( 'Minimum display (ms)', 'ultimate-scroll-cursor' ); ?></label>
+									<input id="<?php echo esc_attr( $this->fieldId( 'pre_min_time' ) ); ?>" type="number" min="0" max="10000" name="<?php echo esc_attr( $this->fieldName( 'pre_min_time' ) ); ?>" value="<?php echo esc_attr( (string) $o['pre_min_time'] ); ?>">
 								</div>
 								<div class="usc-field">
-									<label for="<?php echo $this->fieldId( 'pre_fade' ); ?>"><?php esc_html_e( 'Fade-out duration (ms)', 'ultimate-scroll-cursor' ); ?></label>
-									<input id="<?php echo $this->fieldId( 'pre_fade' ); ?>" type="number" min="0" max="3000" name="<?php echo $this->fieldName( 'pre_fade' ); ?>" value="<?php echo esc_attr( (string) $o['pre_fade'] ); ?>">
+									<label for="<?php echo esc_attr( $this->fieldId( 'pre_fade' ) ); ?>"><?php esc_html_e( 'Fade-out duration (ms)', 'ultimate-scroll-cursor' ); ?></label>
+									<input id="<?php echo esc_attr( $this->fieldId( 'pre_fade' ) ); ?>" type="number" min="0" max="3000" name="<?php echo esc_attr( $this->fieldName( 'pre_fade' ) ); ?>" value="<?php echo esc_attr( (string) $o['pre_fade'] ); ?>">
 								</div>
 								<div class="usc-field">
-									<label for="<?php echo $this->fieldId( 'pre_text' ); ?>"><?php esc_html_e( 'Optional label text', 'ultimate-scroll-cursor' ); ?></label>
-									<input id="<?php echo $this->fieldId( 'pre_text' ); ?>" type="text" maxlength="<?php echo esc_attr( (string) Options::MAX_PRE_TEXT ); ?>" name="<?php echo $this->fieldName( 'pre_text' ); ?>" value="<?php echo esc_attr( (string) $o['pre_text'] ); ?>">
+									<label for="<?php echo esc_attr( $this->fieldId( 'pre_text' ) ); ?>"><?php esc_html_e( 'Optional label text', 'ultimate-scroll-cursor' ); ?></label>
+									<input id="<?php echo esc_attr( $this->fieldId( 'pre_text' ) ); ?>" type="text" maxlength="<?php echo esc_attr( (string) Options::MAX_PRE_TEXT ); ?>" name="<?php echo esc_attr( $this->fieldName( 'pre_text' ) ); ?>" value="<?php echo esc_attr( (string) $o['pre_text'] ); ?>">
 								</div>
 								<div class="usc-field">
-									<label for="<?php echo $this->fieldId( 'pre_logo_url' ); ?>"><?php esc_html_e( 'Logo URL (for "Custom Logo" style)', 'ultimate-scroll-cursor' ); ?></label>
+									<label for="<?php echo esc_attr( $this->fieldId( 'pre_logo_url' ) ); ?>"><?php esc_html_e( 'Logo URL (for "Custom Logo" style)', 'ultimate-scroll-cursor' ); ?></label>
 									<div class="usc-media">
-										<input id="<?php echo $this->fieldId( 'pre_logo_url' ); ?>" type="url" class="usc-logo-input" name="<?php echo $this->fieldName( 'pre_logo_url' ); ?>" value="<?php echo esc_attr( (string) $o['pre_logo_url'] ); ?>" placeholder="https://...">
+										<input id="<?php echo esc_attr( $this->fieldId( 'pre_logo_url' ) ); ?>" type="url" class="usc-logo-input" name="<?php echo esc_attr( $this->fieldName( 'pre_logo_url' ) ); ?>" value="<?php echo esc_attr( (string) $o['pre_logo_url'] ); ?>" placeholder="https://...">
 										<button type="button" class="button usc-media-btn"><?php esc_html_e( 'Choose', 'ultimate-scroll-cursor' ); ?></button>
 									</div>
 								</div>

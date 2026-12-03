@@ -56,7 +56,10 @@ final class Frontend {
 				$this->pluginUrl . 'assets/js/lenis.min.js',
 				array(),
 				self::LENIS_VERSION,
-				true
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
 			);
 		}
 
@@ -65,7 +68,10 @@ final class Frontend {
 			$this->pluginUrl . 'assets/js/frontend.js',
 			$smoothEnabled ? array( 'usc-lenis' ) : array(),
 			$this->version,
-			true
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
 		);
 
 		wp_localize_script(
